@@ -19,6 +19,7 @@ try {
   ], { cwd: root, encoding: "utf8" }));
   const files = pack.files.map(({ path }) => path);
   for (const required of [
+    "LICENSE",
     "README.md",
     "package.json",
     "dist/cjs/index.js",
@@ -31,7 +32,7 @@ try {
     assert.ok(files.includes(required), `Missing from tarball: ${required}`);
   }
   for (const path of files) {
-    assert.match(path, /^(?:README\.md|package\.json|dist\/openapi\.json|dist\/index\.(?:mjs|d\.mts)|dist\/cjs\/(?:package\.json|.+\.(?:js|d\.ts)))$/);
+    assert.match(path, /^(?:LICENSE|README\.md|package\.json|dist\/openapi\.json|dist\/index\.(?:mjs|d\.mts)|dist\/cjs\/(?:package\.json|.+\.(?:js|d\.ts)))$/);
   }
 
   await writeFile(join(consumer, "package.json"), '{"private":true,"type":"module"}\n');
@@ -42,7 +43,12 @@ try {
   const installed = await readdir(join(consumer, "node_modules"));
   assert.deepEqual(installed.filter((path) => path !== ".package-lock.json"), ["datafortennis"]);
 
-  const readme = await readFile(join(consumer, "node_modules", "datafortennis", "README.md"), "utf8");
+  const packageRoot = join(consumer, "node_modules", "datafortennis");
+  const installedManifest = JSON.parse(await readFile(join(packageRoot, "package.json"), "utf8"));
+  assert.equal(installedManifest.license, "MIT");
+  assert.deepEqual(await readFile(join(packageRoot, "LICENSE")), await readFile(new URL("LICENSE", root)));
+
+  const readme = await readFile(join(packageRoot, "README.md"), "utf8");
   const examples = Object.fromEntries(
     [...readme.matchAll(/^```ts\r?\n([\s\S]*?)^```\r?$/gm)]
       .map(([, code], index) => [`readme-example-${index + 1}.mts`, code]),

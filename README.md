@@ -2,9 +2,13 @@
 
 Read matches, point-by-point records and statistics through the Data for Tennis REST API. The SDK provides typed methods for all 51 customer operations in OpenAPI 1.12.1. It supports Node.js 22 and later with zero runtime dependencies. [API guide](https://docs.datafortennis.com/start-here/quickstart)
 
-## Install from a local build
+## Install
 
-In the SDK checkout, run `npm ci` and `npm pack`. In your Node.js project, run `npm install /path/to/datafortennis-0.1.0.tgz`. Use `import { DataForTennis } from "datafortennis"` in ESM or `const { DataForTennis } = require("datafortennis")` in CommonJS.
+```sh
+npm install datafortennis
+```
+
+Use `import { DataForTennis } from "datafortennis"` in ESM or `const { DataForTennis } = require("datafortennis")` in CommonJS.
 
 ## Read public coverage
 
@@ -159,3 +163,7 @@ npm run check:pack
 ```
 
 The contract snapshot is byte-for-byte identical to the backend source pinned in `contracts/source.json`. To regenerate the checked-in types and operation catalogue after updating the pin, run `node scripts/generate-contract.mjs`.
+
+## License
+
+The SDK is released under the [MIT License](./LICENSE).

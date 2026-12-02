@@ -2,7 +2,7 @@
   "name": "datafortennis",
   "version": "0.1.0",
   "description": "TypeScript and JavaScript client for the Data for Tennis API",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "homepage": "https://docs.datafortennis.com",
   "repository": {
     "type": "git",
