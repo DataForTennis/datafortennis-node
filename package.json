@@ -1,0 +1,45 @@
+{
+  "name": "datafortennis",
+  "version": "0.1.0",
+  "description": "TypeScript and JavaScript client for the Data for Tennis API",
+  "license": "UNLICENSED",
+  "homepage": "https://docs.datafortennis.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DataForTennis/datafortennis-node.git"
+  },
+  "type": "commonjs",
+  "main": "./dist/cjs/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      },
+      "default": "./dist/index.mjs"
+    },
+    "./openapi.json": "./dist/openapi.json"
+  },
+  "files": ["dist/"],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check:contract": "node scripts/generate-contract.mjs --check",
+    "check:pack": "node scripts/check-pack.mjs",
+    "pretest": "npm run build",
+    "test": "node --test",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  }
+}
