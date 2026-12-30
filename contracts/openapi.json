@@ -1421,7 +1421,7 @@
               "type": "string",
               "pattern": "^[A-Za-z0-9_.:-]{8,128}$"
             },
-            "description": "Optional client logical-operation identifier. Scoped to principal, channel and operation class. A different canonical request conflicts; expired replay returns 410. RapidAPI retries without this stable identifier are separate attempts/operations."
+            "description": "Required for export creation. Reuse this key with the same request to recover the original job. The key is scoped to the principal, channel and operation class. A different request returns 409. An expired replay returns 410."
           }
         ],
         "responses": {

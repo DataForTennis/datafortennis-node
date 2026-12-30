@@ -1,7 +1,7 @@
 {
   "repository": "DataForTennis/apitennis-API-backend",
-  "commit": "f3f9a0701665c76d95a390ef7cbf76ad4cb0b344",
+  "commit": "18205da3ec9d8442d2e160f025346b11d7062913",
   "path": "contracts/openapi.yaml",
   "version": "1.12.2",
-  "sha256": "eb5d5d93111e05919fbaafd91f1e534f553f0e23147bc985915e75b930362124"
+  "sha256": "bfbfe9737d3146039fe32de64b0e14eb0c45af99dadcb5dec6bb659f5f0b0703"
 }
