@@ -41,7 +41,15 @@ export function usage(input: string) {
   if (Buffer.byteLength(input) > MAX_BYTES) throw invalid();
   const policies = new Map<string, Policy>();
   let retryAfterSeconds: number | undefined;
+  let endOfHeaders = false;
+  let firstLine = true;
   for (const line of input.split(/\r?\n/)) {
+    if (!line.trim()) {
+      endOfHeaders = true;
+      continue;
+    }
+    if (endOfHeaders || (!firstLine && /^HTTP\//i.test(line))) throw invalid();
+    firstLine = false;
     const colon = line.indexOf(":");
     if (colon < 1) continue;
     const field = line.slice(0, colon).toLowerCase();

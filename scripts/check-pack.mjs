@@ -21,6 +21,7 @@ try {
   for (const required of [
     "LICENSE",
     "README.md",
+    "skills/datafortennis/SKILL.md",
     "package.json",
     "dist/cjs/index.js",
     "dist/cjs/cli.js",
@@ -33,7 +34,7 @@ try {
     assert.ok(files.includes(required), `Missing from tarball: ${required}`);
   }
   for (const path of files) {
-    assert.match(path, /^(?:LICENSE|README\.md|package\.json|dist\/openapi\.json|dist\/index\.(?:mjs|d\.mts)|dist\/cjs\/(?:package\.json|.+\.(?:js|d\.ts)))$/);
+    assert.match(path, /^(?:LICENSE|README\.md|skills\/datafortennis\/SKILL\.md|package\.json|dist\/openapi\.json|dist\/index\.(?:mjs|d\.mts)|dist\/cjs\/(?:package\.json|.+\.(?:js|d\.ts)))$/);
   }
 
   await writeFile(join(consumer, "package.json"), '{"private":true,"type":"module"}\n');

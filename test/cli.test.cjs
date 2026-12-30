@@ -229,6 +229,14 @@ test("usage accepts only numeric quota fields, drops unrelated and malformed hea
   }
 });
 
+test("usage rejects header-like body content and multiple responses", async () => {
+  const first = "HTTP/1.1 200 OK\r\nRateLimit-Policy: burst;q=10;w=1\r\n\r\n";
+  assert.deepEqual((await execute(["usage"], offline, first)).data.policies, [{ name: "burst", q: 10, w: 1 }]);
+  for (const tail of ["RateLimit: burst;a=9\r\n", "HTTP/1.1 429 Rate Limited\nRetry-After: 3\n", "body"]) {
+    await assert.rejects(execute(["usage"], offline, first + tail), { code: 2 });
+  }
+});
+
 test("usage rejects oversized stdin and never echoes private fields", () => {
   for (const [input, code] of [
     ["Authorization: Bearer never-output\r\nRetry-After: 6\r\n", 0],
