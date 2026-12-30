@@ -10,6 +10,27 @@ npm install datafortennis
 
 Use `import { DataForTennis } from "datafortennis"` in ESM or `const { DataForTennis } = require("datafortennis")` in CommonJS.
 
+## Check a tournament without an API key
+
+The CLI in version 0.2.0 reads the public site, product MCP and sandbox. After installing this package in your project, run the local executable.
+
+```sh
+./node_modules/.bin/datafortennis coverage --year 2025 --name Wimbledon --json
+./node_modules/.bin/datafortennis sample
+./node_modules/.bin/datafortennis pricing
+./node_modules/.bin/datafortennis doctor
+```
+
+`coverage` defaults to ATP singles and `pbp`. Set `--circuit challenger` or use `--field matchStats`, `--field rally` or `--field serveSpeed`. Match statistics and point-by-point coverage count matches. Rally and serve speed count point records. Check the denominator and date before comparing events. Pass `--edition-id` instead of `--name` for an exact match. For another page, repeat the same filters and add `--cursor` with the returned `nextCursor`. The sample command uses its own cursor.
+
+`pricing` separates monthly plans from one-time archive prices. `doctor` checks public discovery, the product server and sandbox. A failed check identifies the first service to inspect. `usage` reads one response header block from stdin, up to 16 KiB, and prints recognized quota and retry fields. With an empty input or a terminal, it returns the console link. No command reads credentials, creates an order or consumes an account allowance.
+
+```sh
+printf '%s\n' 'RateLimit-Policy: burst;q=10;w=1' 'RateLimit: burst;a=9' | ./node_modules/.bin/datafortennis usage --json
+```
+
+Add `--json` to emit one JSON result on stdout. Errors go to stderr. Exit codes are 0 for success, 2 for invalid input, 3 for denied access, 4 for rate limits and 5 for service or response failures. `--help` and `--version` work offline. Read the [agent guide](https://docs.datafortennis.com/start-here/agents) for setup and the [skill](./skills/datafortennis/SKILL.md) for a repeatable workflow.
+
 ## Read public coverage
 
 Anyone can query aggregate coverage by release, category and season.

@@ -23,6 +23,7 @@ try {
     "README.md",
     "package.json",
     "dist/cjs/index.js",
+    "dist/cjs/cli.js",
     "dist/cjs/index.d.ts",
     "dist/cjs/package.json",
     "dist/index.mjs",
@@ -41,7 +42,10 @@ try {
     "--no-package-lock", "--omit=dev", join(consumer, pack.filename),
   ], { cwd: consumer, stdio: "inherit" });
   const installed = await readdir(join(consumer, "node_modules"));
-  assert.deepEqual(installed.filter((path) => path !== ".package-lock.json"), ["datafortennis"]);
+  assert.deepEqual(installed.filter((path) => path !== ".package-lock.json" && path !== ".bin"), ["datafortennis"]);
+  const command = join(consumer, "node_modules", ".bin", "datafortennis");
+  assert.equal(execFileSync(command, ["--version"], {encoding:"utf8"}).trim(), pack.version);
+  assert.match(execFileSync(command, ["--help"], {encoding:"utf8"}), /coverage --year/);
 
   const packageRoot = join(consumer, "node_modules", "datafortennis");
   const installedManifest = JSON.parse(await readFile(join(packageRoot, "package.json"), "utf8"));
