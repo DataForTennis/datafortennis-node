@@ -1,6 +1,6 @@
 {
   "name": "datafortennis",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TypeScript and JavaScript client for the Data for Tennis API",
   "license": "MIT",
   "homepage": "https://docs.datafortennis.com",

@@ -340,6 +340,30 @@ export type ResourceName = keyof typeof resources;
 `;
 }
 
+// openapi-typescript 7 treats every referenced response header as required.
+// Expand only these local references in the generator input. Keep the public
+// contract byte-identical to the backend and preserve explicit required flags.
+function withHeaderRequirements(contract) {
+  const input = structuredClone(contract);
+  const expand = (responses) => {
+    for (const response of Object.values(responses ?? {})) {
+      for (const [name, header] of Object.entries(response.headers ?? {})) {
+        if (!header.$ref) continue;
+        const key = /^#\/components\/headers\/([a-zA-Z0-9._-]+)$/.exec(header.$ref)?.[1];
+        if (!key || !Object.hasOwn(input.components.headers ?? {}, key)) {
+          throw new Error("Unresolved response header: " + name);
+        }
+        response.headers[name] = input.components.headers[key];
+      }
+    }
+  };
+  expand(input.components.responses);
+  for (const path of Object.values(input.paths)) {
+    for (const method of httpMethods) expand(path[method]?.responses);
+  }
+  return input;
+}
+
 async function run() {
   const args = process.argv.slice(2);
   const isCheck = args.length === 1 && args[0] === "--check";
@@ -354,7 +378,7 @@ async function run() {
     ),
   };
   const operations = buildCatalogue(customerContract);
-  const ast = await openapiTS(customerContract, {
+  const ast = await openapiTS(withHeaderRequirements(customerContract), {
     defaultNonNullable: false,
     emptyObjectsUnknown: true,
   });

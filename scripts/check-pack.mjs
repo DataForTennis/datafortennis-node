@@ -18,6 +18,7 @@ try {
     npmCli, "pack", "--json", "--foreground-scripts=false", "--pack-destination", consumer,
   ], { cwd: root, encoding: "utf8" }));
   const files = pack.files.map(({ path }) => path);
+  assert.ok(!files.some(name => name.includes("/cli") || name.startsWith("skills/")), "CLI ships separately");
   for (const required of [
     "LICENSE",
     "README.md",
@@ -46,6 +47,7 @@ try {
   const packageRoot = join(consumer, "node_modules", "datafortennis");
   const installedManifest = JSON.parse(await readFile(join(packageRoot, "package.json"), "utf8"));
   assert.equal(installedManifest.license, "MIT");
+  assert.equal(installedManifest.bin, undefined);
   assert.deepEqual(await readFile(join(packageRoot, "LICENSE")), await readFile(new URL("LICENSE", root)));
 
   const readme = await readFile(join(packageRoot, "README.md"), "utf8");
@@ -90,7 +92,14 @@ const client: sdk.DataForTennis = new sdk.DataForTennis(options);
 void client;
 `,
     "consumer.mts": `
-import { DataForTennis, type ClientOptions, type OperationInput, type OperationResult } from "datafortennis";
+import { DataForTennis, type ClientOptions, type OperationInput, type OperationResult, type OpenAPIComponents } from "datafortennis";
+type BusyHeaders = OpenAPIComponents["responses"]["FreeRateLimited"]["headers"];
+const busy: BusyHeaders = { "Retry-After": 1 };
+const exhausted: BusyHeaders = { "Retry-After": 3, RateLimit: "period;a=0" };
+// @ts-expect-error All 429 responses in this contract require a retry delay.
+const noRetry: BusyHeaders = { RateLimit: "period;a=0" };
+// @ts-expect-error An available quota is serialized as a field value, not a number.
+const invalidUsage: BusyHeaders = { "Retry-After": 2, RateLimit: 12 };
 import contract from "datafortennis/openapi.json" with { type: "json" };
 import sdk = require("datafortennis");
 const Client: typeof sdk.DataForTennis = DataForTennis;
