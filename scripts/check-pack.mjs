@@ -95,7 +95,14 @@ const client: sdk.DataForTennis = new sdk.DataForTennis(options);
 void client;
 `,
     "consumer.mts": `
-import { DataForTennis, type ClientOptions, type OperationInput, type OperationResult } from "datafortennis";
+import { DataForTennis, type ClientOptions, type OperationInput, type OperationResult, type OpenAPIComponents } from "datafortennis";
+type BusyHeaders = OpenAPIComponents["responses"]["FreeRateLimited"]["headers"];
+const busy: BusyHeaders = { "Retry-After": 1 };
+const exhausted: BusyHeaders = { "Retry-After": 3, RateLimit: "period;a=0" };
+// @ts-expect-error All 429 responses in this contract require a retry delay.
+const noRetry: BusyHeaders = { RateLimit: "period;a=0" };
+// @ts-expect-error An available quota is serialized as a field value, not a number.
+const invalidUsage: BusyHeaders = { "Retry-After": 2, RateLimit: 12 };
 import contract from "datafortennis/openapi.json" with { type: "json" };
 import sdk = require("datafortennis");
 const Client: typeof sdk.DataForTennis = DataForTennis;

@@ -2953,8 +2953,16 @@ export interface components {
         /** @description No match with that ID is available in this edition. */
         FreeMatchNotFound: {
             headers: {
-                "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                RateLimit: components["headers"]["RateLimit"];
+                /**
+                 * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                 * @example burst;q=10;w=1, period;q=2000000;w=604800
+                 */
+                "RateLimit-Policy"?: string;
+                /**
+                 * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                 * @example burst;a=9, period;a=1999999
+                 */
+                RateLimit?: string;
                 [name: string]: unknown;
             };
             content: {
@@ -2964,8 +2972,16 @@ export interface components {
         /** @description The cursor expired. Restart this list from its first page. */
         FreeCursorExpired: {
             headers: {
-                "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                RateLimit: components["headers"]["RateLimit"];
+                /**
+                 * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                 * @example burst;q=10;w=1, period;q=2000000;w=604800
+                 */
+                "RateLimit-Policy"?: string;
+                /**
+                 * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                 * @example burst;a=9, period;a=1999999
+                 */
+                RateLimit?: string;
                 [name: string]: unknown;
             };
             content: {
@@ -2975,9 +2991,18 @@ export interface components {
         /** @description The account or server is busy. Respect Retry-After before trying again. */
         FreeRateLimited: {
             headers: {
-                "Retry-After": components["headers"]["RetryAfter"];
-                "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                RateLimit: components["headers"]["RateLimit"];
+                /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                "Retry-After": number;
+                /**
+                 * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                 * @example burst;q=10;w=1, period;q=2000000;w=604800
+                 */
+                "RateLimit-Policy"?: string;
+                /**
+                 * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                 * @example burst;a=9, period;a=1999999
+                 */
+                RateLimit?: string;
                 [name: string]: unknown;
             };
             content: {
@@ -3026,8 +3051,16 @@ export interface operations {
             /** @description Successful read. No billed subscription units. */
             200: {
                 headers: {
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3052,8 +3085,16 @@ export interface operations {
             /** @description Successful read. No billed subscription units. */
             200: {
                 headers: {
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3082,8 +3123,16 @@ export interface operations {
             /** @description Successful read. No billed subscription units. */
             200: {
                 headers: {
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3111,8 +3160,16 @@ export interface operations {
             /** @description Successful read. No billed subscription units. */
             200: {
                 headers: {
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3144,8 +3201,16 @@ export interface operations {
             /** @description Successful read. No billed subscription units. */
             200: {
                 headers: {
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3178,8 +3243,16 @@ export interface operations {
             /** @description Successful read. No billed subscription units. */
             200: {
                 headers: {
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3211,8 +3284,16 @@ export interface operations {
             /** @description Recent operational ATP singles own IDs. Live pagination is dynamic and has no immutable historical release. */
             200: {
                 headers: {
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3299,9 +3380,18 @@ export interface operations {
             /** @description Request rejected or operational discovery unavailable */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3335,8 +3425,16 @@ export interface operations {
             /** @description Operational ATP singles prediction or explicit unavailable state. Shadow qualification; no accuracy guarantee. */
             200: {
                 headers: {
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3414,9 +3512,18 @@ export interface operations {
             /** @description Request rejected or prediction unavailable */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3456,8 +3563,16 @@ export interface operations {
                     "Content-Range"?: string;
                     "Accept-Ranges"?: string;
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3472,8 +3587,16 @@ export interface operations {
                     "Content-Range"?: string;
                     "Accept-Ranges"?: string;
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3575,9 +3698,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3627,8 +3759,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3710,9 +3850,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3765,8 +3914,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     /** @description Relative path of this export. Poll with GET under the same account. An idempotent replay returns the same path. */
                     Location: string;
                     [name: string]: unknown;
@@ -3850,9 +4007,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3886,8 +4052,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -3969,9 +4143,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4005,8 +4188,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4088,9 +4279,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4154,8 +4354,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4201,8 +4409,16 @@ export interface operations {
             /** @description Ambiguous lookup; refine scope. Keyed retries preserve status and body with current admission. */
             409: {
                 headers: {
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4239,9 +4455,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4285,8 +4510,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4368,9 +4601,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4412,8 +4654,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4495,9 +4745,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4534,8 +4793,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4617,9 +4884,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4660,8 +4936,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4743,9 +5027,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4786,8 +5079,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4869,9 +5170,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4909,8 +5219,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -4992,9 +5310,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5031,8 +5358,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5114,9 +5449,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5158,8 +5502,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5250,9 +5602,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5291,8 +5652,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5383,9 +5752,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5428,8 +5806,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5520,9 +5906,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5561,8 +5956,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5653,9 +6056,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5706,8 +6118,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5798,9 +6218,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5852,8 +6281,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5944,9 +6381,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -5985,8 +6431,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6068,9 +6522,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6112,8 +6575,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6195,9 +6666,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6242,8 +6722,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6334,9 +6822,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6377,8 +6874,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6460,9 +6965,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6501,8 +7015,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6584,9 +7106,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6703,7 +7234,8 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6742,8 +7274,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6834,9 +7374,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6878,8 +7427,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -6970,9 +7527,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7011,8 +7577,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7103,9 +7677,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7151,8 +7734,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7243,9 +7834,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7284,8 +7884,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7376,9 +7984,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7419,8 +8036,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7511,9 +8136,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7556,8 +8190,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7648,9 +8290,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7692,8 +8343,16 @@ export interface operations {
                 headers: {
                     /** @description Durable logical operation UUID; shared by keyed retries. Not a credential. */
                     "X-Operation-Id"?: string;
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7784,9 +8443,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7823,8 +8491,16 @@ export interface operations {
             /** @description Canonical observed data */
             200: {
                 headers: {
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7876,9 +8552,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7910,8 +8595,16 @@ export interface operations {
             /** @description Canonical observed data */
             200: {
                 headers: {
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7953,9 +8646,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -7992,8 +8694,16 @@ export interface operations {
             /** @description Canonical observed data */
             200: {
                 headers: {
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8045,9 +8755,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8079,8 +8798,16 @@ export interface operations {
             /** @description Canonical observed data */
             200: {
                 headers: {
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8122,9 +8849,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8159,8 +8895,16 @@ export interface operations {
             /** @description Canonical observed data */
             200: {
                 headers: {
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8212,9 +8956,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8249,8 +9002,16 @@ export interface operations {
             /** @description Canonical observed data */
             200: {
                 headers: {
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8302,9 +9063,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8345,8 +9115,16 @@ export interface operations {
             /** @description Canonical observed data */
             200: {
                 headers: {
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8396,9 +9174,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8432,8 +9219,16 @@ export interface operations {
             /** @description Operational ATP singles prediction or explicit unavailable state. Shadow qualification; no accuracy guarantee. */
             200: {
                 headers: {
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8511,9 +9306,18 @@ export interface operations {
             /** @description Request rejected or prediction unavailable */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8550,8 +9354,16 @@ export interface operations {
             /** @description Canonical observed data */
             200: {
                 headers: {
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8603,9 +9415,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8637,8 +9458,16 @@ export interface operations {
             /** @description Canonical observed data */
             200: {
                 headers: {
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8680,9 +9509,18 @@ export interface operations {
             /** @description Request budget exceeded */
             429: {
                 headers: {
-                    "Retry-After": components["headers"]["RetryAfter"];
-                    "RateLimit-Policy": components["headers"]["RateLimitPolicy"];
-                    RateLimit: components["headers"]["RateLimit"];
+                    /** @description Minimum delay in seconds before retrying. This delay does not renew access or restore an exhausted allowance. */
+                    "Retry-After": number;
+                    /**
+                     * @description Optional request quotas (draft-ietf-httpapi-ratelimit-headers-12). Each policy has a whole-request cap q and may include a time window w in seconds. Keys and MCP data calls share the account allowance. Free reads have separate windows.
+                     * @example burst;q=10;w=1, period;q=2000000;w=604800
+                     */
+                    "RateLimit-Policy"?: string;
+                    /**
+                     * @description Available whole requests a for each reported policy. Admission consumes burst and trial capacity. The paid period snapshot follows the final debit and excludes open reservations. A zero balance may appear without a policy when admission rolled back. No reset or subsequent admission is guaranteed.
+                     * @example burst;a=9, period;a=1999999
+                     */
+                    RateLimit?: string;
                     [name: string]: unknown;
                 };
                 content: {
