@@ -1,2 +1,2 @@
 /** The npm build checks this value against package.json. */
-export const SDK_VERSION = "0.2.0";
+export const SDK_VERSION = "0.1.1";

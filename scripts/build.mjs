@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { chmod, copyFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, rm, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
@@ -12,7 +12,6 @@ const compilation = spawnSync(process.execPath, [compiler, "--project", "tsconfi
 });
 if (compilation.error) throw compilation.error;
 if (compilation.status !== 0) process.exit(compilation.status ?? 1);
-await chmod(new URL("../dist/cjs/cli.js", import.meta.url), 0o755);
 
 await writeFile(new URL("../dist/cjs/package.json", import.meta.url), '{"type":"commonjs"}\n');
 

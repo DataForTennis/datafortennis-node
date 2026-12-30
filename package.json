@@ -1,7 +1,6 @@
 {
   "name": "datafortennis",
-  "version": "0.2.0",
-  "bin": {"datafortennis":"dist/cjs/cli.js"},
+  "version": "0.1.1",
   "description": "TypeScript and JavaScript client for the Data for Tennis API",
   "license": "MIT",
   "homepage": "https://docs.datafortennis.com",
@@ -26,7 +25,7 @@
     },
     "./openapi.json": "./dist/openapi.json"
   },
-  "files": ["dist/", "skills/datafortennis/SKILL.md"],
+  "files": ["dist/"],
   "engines": {
     "node": ">=22"
   },

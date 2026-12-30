@@ -18,13 +18,12 @@ try {
     npmCli, "pack", "--json", "--foreground-scripts=false", "--pack-destination", consumer,
   ], { cwd: root, encoding: "utf8" }));
   const files = pack.files.map(({ path }) => path);
+  assert.ok(!files.some(name => name.includes("/cli") || name.startsWith("skills/")), "CLI ships separately");
   for (const required of [
     "LICENSE",
     "README.md",
-    "skills/datafortennis/SKILL.md",
     "package.json",
     "dist/cjs/index.js",
-    "dist/cjs/cli.js",
     "dist/cjs/index.d.ts",
     "dist/cjs/package.json",
     "dist/index.mjs",
@@ -34,7 +33,7 @@ try {
     assert.ok(files.includes(required), `Missing from tarball: ${required}`);
   }
   for (const path of files) {
-    assert.match(path, /^(?:LICENSE|README\.md|skills\/datafortennis\/SKILL\.md|package\.json|dist\/openapi\.json|dist\/index\.(?:mjs|d\.mts)|dist\/cjs\/(?:package\.json|.+\.(?:js|d\.ts)))$/);
+    assert.match(path, /^(?:LICENSE|README\.md|package\.json|dist\/openapi\.json|dist\/index\.(?:mjs|d\.mts)|dist\/cjs\/(?:package\.json|.+\.(?:js|d\.ts)))$/);
   }
 
   await writeFile(join(consumer, "package.json"), '{"private":true,"type":"module"}\n');
@@ -43,14 +42,12 @@ try {
     "--no-package-lock", "--omit=dev", join(consumer, pack.filename),
   ], { cwd: consumer, stdio: "inherit" });
   const installed = await readdir(join(consumer, "node_modules"));
-  assert.deepEqual(installed.filter((path) => path !== ".package-lock.json" && path !== ".bin"), ["datafortennis"]);
-  const command = join(consumer, "node_modules", ".bin", "datafortennis");
-  assert.equal(execFileSync(command, ["--version"], {encoding:"utf8"}).trim(), pack.version);
-  assert.match(execFileSync(command, ["--help"], {encoding:"utf8"}), /coverage --year/);
+  assert.deepEqual(installed.filter((path) => path !== ".package-lock.json"), ["datafortennis"]);
 
   const packageRoot = join(consumer, "node_modules", "datafortennis");
   const installedManifest = JSON.parse(await readFile(join(packageRoot, "package.json"), "utf8"));
   assert.equal(installedManifest.license, "MIT");
+  assert.equal(installedManifest.bin, undefined);
   assert.deepEqual(await readFile(join(packageRoot, "LICENSE")), await readFile(new URL("LICENSE", root)));
 
   const readme = await readFile(join(packageRoot, "README.md"), "utf8");
